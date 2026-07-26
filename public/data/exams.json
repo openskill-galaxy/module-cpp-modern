@@ -1,31 +1,63 @@
 [
   {
     "id": "mod-cpp-modern-exam-1",
-    "slug": "final-exam",
-    "title": "C++现代程序设计 核心期末综合自测",
-    "summary": "全面检验您对 C++现代程序设计 所有阶段知识体系的掌握程度。",
+    "slug": "basic-exam",
+    "title": "C++现代程序设计 基础入门测验",
+    "summary": "覆盖智能指针、RAII、lambda、STL 容器等入门考点，检验现代 C++ 基础语法掌握情况。",
     "difficulty": "easy",
     "questionIds": [
       "mod-cpp-modern-q-1",
-      "mod-cpp-modern-q-2",
-      "mod-cpp-modern-q-3",
       "mod-cpp-modern-q-4",
-      "mod-cpp-modern-q-5",
-      "mod-cpp-modern-q-6"
+      "mod-cpp-modern-q-6",
+      "mod-cpp-modern-q-7",
+      "mod-cpp-modern-q-10",
+      "mod-cpp-modern-q-11",
+      "mod-cpp-modern-q-14",
+      "mod-cpp-modern-q-15",
+      "mod-cpp-modern-q-22"
     ],
-    "timeLimitMinutes": 60,
+    "timeLimitMinutes": 15,
     "passingScore": 60
   },
   {
     "id": "mod-cpp-modern-exam-2",
-    "slug": "basic-exam",
-    "title": "C++现代程序设计 基础概念快速评估",
-    "summary": "针对核心基础概念的摸底评估，题目精炼。",
-    "difficulty": "easy",
+    "slug": "advanced-exam",
+    "title": "C++现代程序设计 进阶强化测验",
+    "summary": "聚焦移动语义、迭代器失效、多线程同步、模板推导与 CMake 等进阶主题。",
+    "difficulty": "medium",
     "questionIds": [
-      "mod-cpp-modern-q-1",
       "mod-cpp-modern-q-2",
-      "mod-cpp-modern-q-3"
+      "mod-cpp-modern-q-3",
+      "mod-cpp-modern-q-5",
+      "mod-cpp-modern-q-8",
+      "mod-cpp-modern-q-9",
+      "mod-cpp-modern-q-12",
+      "mod-cpp-modern-q-16",
+      "mod-cpp-modern-q-18",
+      "mod-cpp-modern-q-19",
+      "mod-cpp-modern-q-20"
+    ],
+    "timeLimitMinutes": 25,
+    "passingScore": 60
+  },
+  {
+    "id": "mod-cpp-modern-exam-3",
+    "slug": "final-exam",
+    "title": "C++现代程序设计 综合模拟考试",
+    "summary": "综合 NRVO、noexcept 与移动、SFINAE、线程安全等高阶考点，模拟期末与面试难度。",
+    "difficulty": "hard",
+    "questionIds": [
+      "mod-cpp-modern-q-2",
+      "mod-cpp-modern-q-8",
+      "mod-cpp-modern-q-13",
+      "mod-cpp-modern-q-16",
+      "mod-cpp-modern-q-17",
+      "mod-cpp-modern-q-18",
+      "mod-cpp-modern-q-19",
+      "mod-cpp-modern-q-20",
+      "mod-cpp-modern-q-21",
+      "mod-cpp-modern-q-23",
+      "mod-cpp-modern-q-24"
     ],
     "timeLimitMinutes": 30,
     "passingScore": 60
