@@ -5,17 +5,37 @@
     "type": "single",
     "stem": "关于 std::unique_ptr，下列说法正确的是？",
     "options": [
-      { "key": "A", "text": "多个 unique_ptr 可以同时拥有同一对象，通过引用计数管理" },
-      { "key": "B", "text": "unique_ptr 独占所有权，不可拷贝，但可以通过 std::move 转移所有权" },
-      { "key": "C", "text": "unique_ptr 的开销显著大于裸指针，因为内部维护引用计数" },
-      { "key": "D", "text": "unique_ptr 离开作用域时不会自动释放所指对象" }
+      {
+        "key": "A",
+        "text": "多个 unique_ptr 可以同时拥有同一对象，通过引用计数管理"
+      },
+      {
+        "key": "B",
+        "text": "unique_ptr 独占所有权，不可拷贝，但可以通过 std::move 转移所有权"
+      },
+      {
+        "key": "C",
+        "text": "unique_ptr 的开销显著大于裸指针，因为内部维护引用计数"
+      },
+      {
+        "key": "D",
+        "text": "unique_ptr 离开作用域时不会自动释放所指对象"
+      }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "explanation": "unique_ptr 表达独占所有权语义：拷贝构造和拷贝赋值被删除，只能移动。析构时自动 delete 所指对象（RAII）。引用计数是 shared_ptr 的机制；使用默认删除器的 unique_ptr 大小与裸指针相同，几乎零开销。",
-    "tags": ["智能指针", "RAII"],
+    "tags": [
+      "智能指针",
+      "RAII"
+    ],
     "difficulty": "easy",
     "chapter": "mod-cpp-modern-c-1",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "cp-kp-0008",
+      "cp-kp-0007"
+    ],
     "estimated_time": 3
   },
   {
@@ -24,17 +44,36 @@
     "type": "single",
     "stem": "以下代码输出什么？\nstd::vector<int> v{1, 2, 3};\nauto it = v.begin();\nv.push_back(4);\nstd::cout << *it;",
     "options": [
-      { "key": "A", "text": "一定输出 1" },
-      { "key": "B", "text": "一定输出 4" },
-      { "key": "C", "text": "行为未定义：push_back 可能触发扩容使迭代器失效" },
-      { "key": "D", "text": "编译错误：push_back 后不允许再使用旧迭代器，编译器会拒绝" }
+      {
+        "key": "A",
+        "text": "一定输出 1"
+      },
+      {
+        "key": "B",
+        "text": "一定输出 4"
+      },
+      {
+        "key": "C",
+        "text": "行为未定义：push_back 可能触发扩容使迭代器失效"
+      },
+      {
+        "key": "D",
+        "text": "编译错误：push_back 后不允许再使用旧迭代器，编译器会拒绝"
+      }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "explanation": "vector 容量不足时 push_back 会重新分配内存并搬移元素，此前获取的所有迭代器、指针、引用全部失效，解引用失效迭代器是未定义行为。即使这次恰好没扩容输出了 1，也不能依赖。编译器不会静态检查迭代器失效，D 错误。",
-    "tags": ["STL", "迭代器失效"],
+    "tags": [
+      "STL",
+      "迭代器失效"
+    ],
     "difficulty": "medium",
     "chapter": "mod-cpp-modern-c-2",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "cp-kp-0006"
+    ],
     "estimated_time": 3
   },
   {
@@ -43,17 +82,36 @@
     "type": "single",
     "stem": "关于 C++11 的移动语义，下列说法正确的是？",
     "options": [
-      { "key": "A", "text": "std::move 本身会执行资源搬移操作" },
-      { "key": "B", "text": "std::move 只是把实参强制转换为右值引用，真正的搬移由移动构造/移动赋值完成" },
-      { "key": "C", "text": "对象被 std::move 后立即被销毁，不能再对其赋新值" },
-      { "key": "D", "text": "移动构造函数必须比拷贝构造函数慢，因为多了一次类型转换" }
+      {
+        "key": "A",
+        "text": "std::move 本身会执行资源搬移操作"
+      },
+      {
+        "key": "B",
+        "text": "std::move 只是把实参强制转换为右值引用，真正的搬移由移动构造/移动赋值完成"
+      },
+      {
+        "key": "C",
+        "text": "对象被 std::move 后立即被销毁，不能再对其赋新值"
+      },
+      {
+        "key": "D",
+        "text": "移动构造函数必须比拷贝构造函数慢，因为多了一次类型转换"
+      }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "explanation": "std::move 等价于 static_cast<T&&>，只做值类别转换、不做任何搬移；是否发生移动取决于随后是否调用了移动构造/移动赋值。被移动对象处于有效但未指定状态，仍可赋新值或销毁，C 错。移动通常只是窃取指针，远快于深拷贝，D 错。",
-    "tags": ["移动语义", "右值引用"],
+    "tags": [
+      "移动语义",
+      "右值引用"
+    ],
     "difficulty": "medium",
-    "chapter": "mod-cpp-modern-c-3",
-    "knowledge_points": [],
+    "chapter": "mod-cpp-modern-c-1",
+    "knowledge_points": [
+      "cp-kp-0010"
+    ],
     "estimated_time": 3
   },
   {
@@ -62,17 +120,36 @@
     "type": "single",
     "stem": "lambda 表达式 [x, &y](int a) { return x + y + a; } 中，x 和 y 的捕获方式分别是？",
     "options": [
-      { "key": "A", "text": "x 按值捕获，y 按引用捕获" },
-      { "key": "B", "text": "x 按引用捕获，y 按值捕获" },
-      { "key": "C", "text": "两者都按值捕获" },
-      { "key": "D", "text": "两者都按引用捕获" }
+      {
+        "key": "A",
+        "text": "x 按值捕获，y 按引用捕获"
+      },
+      {
+        "key": "B",
+        "text": "x 按引用捕获，y 按值捕获"
+      },
+      {
+        "key": "C",
+        "text": "两者都按值捕获"
+      },
+      {
+        "key": "D",
+        "text": "两者都按引用捕获"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "explanation": "捕获列表中直接写变量名表示按值捕获（拷贝一份存入闭包对象），前缀 & 表示按引用捕获。按引用捕获需注意悬垂引用：若 lambda 生命周期超过 y，调用时访问已销毁对象是未定义行为。",
-    "tags": ["lambda", "现代C++"],
+    "tags": [
+      "lambda",
+      "现代C++"
+    ],
     "difficulty": "easy",
     "chapter": "mod-cpp-modern-c-1",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "cp-kp-0009"
+    ],
     "estimated_time": 3
   },
   {
@@ -81,17 +158,36 @@
     "type": "single",
     "stem": "两个 shared_ptr 管理的对象通过成员 shared_ptr 互相指向对方，导致引用计数永不归零而内存泄漏。标准库提供的解决方案是？",
     "options": [
-      { "key": "A", "text": "把其中一方改为 std::weak_ptr，打破循环引用" },
-      { "key": "B", "text": "手动调用双方的 reset() 即可，语言层面无需其他机制" },
-      { "key": "C", "text": "改用 auto_ptr，它没有引用计数所以不会泄漏" },
-      { "key": "D", "text": "调用 std::gc_collect() 触发垃圾回收" }
+      {
+        "key": "A",
+        "text": "把其中一方改为 std::weak_ptr，打破循环引用"
+      },
+      {
+        "key": "B",
+        "text": "手动调用双方的 reset() 即可，语言层面无需其他机制"
+      },
+      {
+        "key": "C",
+        "text": "改用 auto_ptr，它没有引用计数所以不会泄漏"
+      },
+      {
+        "key": "D",
+        "text": "调用 std::gc_collect() 触发垃圾回收"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "explanation": "weak_ptr 观察对象但不增加强引用计数，把循环中的一条边改为 weak_ptr 后计数可以正常归零。使用时通过 lock() 提升为 shared_ptr 并检查是否仍存活。手动 reset 依赖调用时机、容易遗漏，不是通用方案；auto_ptr 早已废弃并在 C++17 移除；C++ 没有内建垃圾回收器。",
-    "tags": ["智能指针", "循环引用"],
+    "tags": [
+      "智能指针",
+      "循环引用"
+    ],
     "difficulty": "medium",
-    "chapter": "mod-cpp-modern-c-2",
-    "knowledge_points": [],
+    "chapter": "mod-cpp-modern-c-1",
+    "knowledge_points": [
+      "cp-kp-0008"
+    ],
     "estimated_time": 3
   },
   {
@@ -100,17 +196,36 @@
     "type": "single",
     "stem": "关于虚函数与多态，下列说法正确的是？",
     "options": [
-      { "key": "A", "text": "通过基类指针调用虚函数时，运行期根据对象实际类型选择函数实现" },
-      { "key": "B", "text": "构造函数可以声明为 virtual 以实现多态构造" },
-      { "key": "C", "text": "虚函数的调用一定在编译期完成绑定" },
-      { "key": "D", "text": "把基类析构函数声明为非虚不会带来任何风险" }
+      {
+        "key": "A",
+        "text": "通过基类指针调用虚函数时，运行期根据对象实际类型选择函数实现"
+      },
+      {
+        "key": "B",
+        "text": "构造函数可以声明为 virtual 以实现多态构造"
+      },
+      {
+        "key": "C",
+        "text": "虚函数的调用一定在编译期完成绑定"
+      },
+      {
+        "key": "D",
+        "text": "把基类析构函数声明为非虚不会带来任何风险"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "explanation": "虚函数通过虚表在运行期动态绑定，实现基于对象动态类型的多态调用。构造函数不能是虚函数（构造时对象类型尚未完全确定，也没有可用的虚表指针）；虚调用是运行期绑定而非编译期；基类析构函数非虚时，通过基类指针 delete 派生类对象是未定义行为，通常导致派生部分资源泄漏。",
-    "tags": ["面向对象", "多态"],
+    "tags": [
+      "面向对象",
+      "多态"
+    ],
     "difficulty": "easy",
-    "chapter": "mod-cpp-modern-c-3",
-    "knowledge_points": [],
+    "chapter": "mod-cpp-modern-c-2",
+    "knowledge_points": [
+      "cp-kp-0004"
+    ],
     "estimated_time": 3
   },
   {
@@ -119,17 +234,36 @@
     "type": "single",
     "stem": "std::vector 的 push_back 在容量不足时会扩容。关于其时间复杂度，正确的说法是？",
     "options": [
-      { "key": "A", "text": "每次 push_back 都是严格 O(1)，永远不会搬移元素" },
-      { "key": "B", "text": "扩容按倍数增长，单次可能 O(n)，但均摊复杂度为 O(1)" },
-      { "key": "C", "text": "每次 push_back 都是 O(n)，因为每次都要重新分配" },
-      { "key": "D", "text": "复杂度取决于元素值的大小，与容量策略无关" }
+      {
+        "key": "A",
+        "text": "每次 push_back 都是严格 O(1)，永远不会搬移元素"
+      },
+      {
+        "key": "B",
+        "text": "扩容按倍数增长，单次可能 O(n)，但均摊复杂度为 O(1)"
+      },
+      {
+        "key": "C",
+        "text": "每次 push_back 都是 O(n)，因为每次都要重新分配"
+      },
+      {
+        "key": "D",
+        "text": "复杂度取决于元素值的大小，与容量策略无关"
+      }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "explanation": "vector 采用倍增（或 1.5 倍等）扩容策略：触发扩容的那次 push_back 需要分配新内存并搬移全部元素，代价 O(n)，但摊到之后的多次插入上，均摊复杂度是 O(1)。若能预估规模，先 reserve() 可避免反复扩容。",
-    "tags": ["STL", "vector"],
+    "tags": [
+      "STL",
+      "vector"
+    ],
     "difficulty": "easy",
-    "chapter": "mod-cpp-modern-c-1",
-    "knowledge_points": [],
+    "chapter": "mod-cpp-modern-c-2",
+    "knowledge_points": [
+      "cp-kp-0006"
+    ],
     "estimated_time": 3
   },
   {
@@ -138,17 +272,36 @@
     "type": "single",
     "stem": "多个线程并发执行 counter++（counter 为普通 int 全局变量，无任何同步）。下列说法正确的是？",
     "options": [
-      { "key": "A", "text": "int 的自增是硬件原子操作，结果一定正确" },
-      { "key": "B", "text": "这是数据竞争，属于未定义行为；应改用 std::atomic<int> 或互斥锁" },
-      { "key": "C", "text": "只要线程数不超过 CPU 核心数就不会出错" },
-      { "key": "D", "text": "加上 volatile 关键字即可保证线程安全" }
+      {
+        "key": "A",
+        "text": "int 的自增是硬件原子操作，结果一定正确"
+      },
+      {
+        "key": "B",
+        "text": "这是数据竞争，属于未定义行为；应改用 std::atomic<int> 或互斥锁"
+      },
+      {
+        "key": "C",
+        "text": "只要线程数不超过 CPU 核心数就不会出错"
+      },
+      {
+        "key": "D",
+        "text": "加上 volatile 关键字即可保证线程安全"
+      }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "explanation": "counter++ 实际是读-改-写三步，多线程交错会丢失更新；按 C++ 内存模型，对同一非原子对象的并发写构成数据竞争，是未定义行为。正确做法是 std::atomic<int> 或用 std::mutex 保护。volatile 只禁止编译器优化掉访存，不提供原子性和同步语义，是常见误区。",
-    "tags": ["多线程", "原子操作"],
+    "tags": [
+      "多线程",
+      "原子操作"
+    ],
     "difficulty": "medium",
-    "chapter": "mod-cpp-modern-c-2",
-    "knowledge_points": [],
+    "chapter": "mod-cpp-modern-c-3",
+    "knowledge_points": [
+      "cp-kp-0012"
+    ],
     "estimated_time": 3
   },
   {
@@ -157,17 +310,36 @@
     "type": "single",
     "stem": "关于函数模板：\ntemplate <typename T>\nT maxOf(T a, T b) { return a > b ? a : b; }\n调用 maxOf(3, 4.5) 的结果是？",
     "options": [
-      { "key": "A", "text": "正常编译，T 被推导为 double" },
-      { "key": "B", "text": "正常编译，T 被推导为 int，4.5 被截断" },
-      { "key": "C", "text": "编译失败：两个实参推导出的 T 类型冲突（int 与 double）" },
-      { "key": "D", "text": "运行期抛出类型不匹配异常" }
+      {
+        "key": "A",
+        "text": "正常编译，T 被推导为 double"
+      },
+      {
+        "key": "B",
+        "text": "正常编译，T 被推导为 int，4.5 被截断"
+      },
+      {
+        "key": "C",
+        "text": "编译失败：两个实参推导出的 T 类型冲突（int 与 double）"
+      },
+      {
+        "key": "D",
+        "text": "运行期抛出类型不匹配异常"
+      }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "explanation": "模板实参推导要求同一模板参数 T 从各实参推导出的类型一致：3 推出 int，4.5 推出 double，两者冲突导致推导失败、编译报错。解决方式包括显式指定 maxOf<double>(3, 4.5)、把参数写成两个模板参数，或用 C++14 的 auto 返回值配合 std::common_type。模板错误发生在编译期而非运行期。",
-    "tags": ["模板", "类型推导"],
+    "tags": [
+      "模板",
+      "类型推导"
+    ],
     "difficulty": "medium",
     "chapter": "mod-cpp-modern-c-3",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "cp-kp-0005"
+    ],
     "estimated_time": 3
   },
   {
@@ -176,17 +348,36 @@
     "type": "single",
     "stem": "RAII（Resource Acquisition Is Initialization）的核心思想是？",
     "options": [
-      { "key": "A", "text": "在构造函数中获取资源，在析构函数中释放资源，借助对象生命周期自动管理" },
-      { "key": "B", "text": "所有资源必须在 main 函数开始处统一申请" },
-      { "key": "C", "text": "用 goto 语句集中跳转到函数末尾的清理代码" },
-      { "key": "D", "text": "依赖垃圾回收器在空闲时释放资源" }
+      {
+        "key": "A",
+        "text": "在构造函数中获取资源，在析构函数中释放资源，借助对象生命周期自动管理"
+      },
+      {
+        "key": "B",
+        "text": "所有资源必须在 main 函数开始处统一申请"
+      },
+      {
+        "key": "C",
+        "text": "用 goto 语句集中跳转到函数末尾的清理代码"
+      },
+      {
+        "key": "D",
+        "text": "依赖垃圾回收器在空闲时释放资源"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "explanation": "RAII 把资源（内存、文件句柄、锁等）绑定到对象生命周期：构造即获取、析构即释放。无论函数正常返回还是抛出异常，栈对象析构都会执行，因此资源不会泄漏。std::unique_ptr、std::lock_guard、std::fstream 都是 RAII 的典型应用。C 是 C 语言的清理惯用法，D 是托管语言的方式。",
-    "tags": ["RAII", "资源管理"],
+    "tags": [
+      "RAII",
+      "资源管理"
+    ],
     "difficulty": "easy",
     "chapter": "mod-cpp-modern-c-1",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "cp-kp-0007"
+    ],
     "estimated_time": 3
   },
   {
@@ -195,14 +386,31 @@
     "type": "single",
     "stem": "关于 const 成员函数，下列说法正确的是？",
     "options": [
-      { "key": "A", "text": "const 成员函数承诺不修改对象的逻辑状态，const 对象只能调用 const 成员函数" },
-      { "key": "B", "text": "const 成员函数中可以随意给任何成员变量赋值" },
-      { "key": "C", "text": "const 对象可以调用任意成员函数，编译器不做限制" },
-      { "key": "D", "text": "const 成员函数与同名非 const 版本不能构成重载" }
+      {
+        "key": "A",
+        "text": "const 成员函数承诺不修改对象的逻辑状态，const 对象只能调用 const 成员函数"
+      },
+      {
+        "key": "B",
+        "text": "const 成员函数中可以随意给任何成员变量赋值"
+      },
+      {
+        "key": "C",
+        "text": "const 对象可以调用任意成员函数，编译器不做限制"
+      },
+      {
+        "key": "D",
+        "text": "const 成员函数与同名非 const 版本不能构成重载"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "explanation": "成员函数尾部的 const 使 this 指向 const 对象，函数内不能修改非 mutable 成员；const 对象/引用只能调用 const 成员函数。mutable 成员是例外（如缓存、互斥量）。const 与非 const 版本可以构成合法重载（如 operator[] 常提供两个版本），D 错误。",
-    "tags": ["面向对象", "const"],
+    "tags": [
+      "面向对象",
+      "const"
+    ],
     "difficulty": "easy",
     "chapter": "mod-cpp-modern-c-2",
     "knowledge_points": [],
@@ -214,14 +422,31 @@
     "type": "single",
     "stem": "在 CMake 中，为可执行目标 app 链接库 mylib 并传递其头文件路径等使用要求，推荐的现代写法是？",
     "options": [
-      { "key": "A", "text": "target_link_libraries(app PRIVATE mylib)" },
-      { "key": "B", "text": "include_directories(/usr/include/mylib) 加全局 link_libraries(mylib)" },
-      { "key": "C", "text": "set(CMAKE_CXX_FLAGS \"${CMAKE_CXX_FLAGS} -lmylib\")" },
-      { "key": "D", "text": "add_definitions(-lmylib)" }
+      {
+        "key": "A",
+        "text": "target_link_libraries(app PRIVATE mylib)"
+      },
+      {
+        "key": "B",
+        "text": "include_directories(/usr/include/mylib) 加全局 link_libraries(mylib)"
+      },
+      {
+        "key": "C",
+        "text": "set(CMAKE_CXX_FLAGS \"${CMAKE_CXX_FLAGS} -lmylib\")"
+      },
+      {
+        "key": "D",
+        "text": "add_definitions(-lmylib)"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "explanation": "现代 CMake 提倡基于目标（target-based）的用法：target_link_libraries 配合 PRIVATE/PUBLIC/INTERFACE 作用域，会自动传播 mylib 目标携带的头文件路径、编译选项等使用要求。B 的全局命令污染所有目标，是过时写法；C、D 把链接参数塞进编译标志，位置和语义都不正确。",
-    "tags": ["CMake", "构建系统"],
+    "tags": [
+      "CMake",
+      "构建系统"
+    ],
     "difficulty": "medium",
     "chapter": "mod-cpp-modern-c-3",
     "knowledge_points": [],
@@ -233,17 +458,36 @@
     "type": "single",
     "stem": "以下代码：\nstd::string func() {\n    std::string s = \"hello\";\n    return s;\n}\nstd::string r = func();\n在 C++17 编译器下，关于返回过程的说法最准确的是？",
     "options": [
-      { "key": "A", "text": "s 一定被深拷贝到 r，产生一次完整的字符串复制" },
-      { "key": "B", "text": "编译器通常执行 NRVO 直接在 r 的位置构造 s；即使优化不发生，返回具名局部变量也会优先按移动处理" },
-      { "key": "C", "text": "必须写 return std::move(s); 才能避免拷贝，否则一定拷贝" },
-      { "key": "D", "text": "返回局部对象是悬垂引用，属于未定义行为" }
+      {
+        "key": "A",
+        "text": "s 一定被深拷贝到 r，产生一次完整的字符串复制"
+      },
+      {
+        "key": "B",
+        "text": "编译器通常执行 NRVO 直接在 r 的位置构造 s；即使优化不发生，返回具名局部变量也会优先按移动处理"
+      },
+      {
+        "key": "C",
+        "text": "必须写 return std::move(s); 才能避免拷贝，否则一定拷贝"
+      },
+      {
+        "key": "D",
+        "text": "返回局部对象是悬垂引用，属于未定义行为"
+      }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "explanation": "具名返回值优化（NRVO）允许直接在调用方的存储上构造 s，完全消除拷贝/移动；即使 NRVO 未发生，标准规定返回具名局部变量时重载决议先按右值尝试，因此走移动构造。写 return std::move(s) 反而会抑制 NRVO，是反模式。按值返回的是新对象而非引用，不存在悬垂问题。",
-    "tags": ["移动语义", "RVO"],
+    "tags": [
+      "移动语义",
+      "RVO"
+    ],
     "difficulty": "hard",
     "chapter": "mod-cpp-modern-c-1",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "cp-kp-0010"
+    ],
     "estimated_time": 4
   },
   {
@@ -252,17 +496,36 @@
     "type": "single",
     "stem": "std::map 与 std::unordered_map 的主要区别，下列说法正确的是？",
     "options": [
-      { "key": "A", "text": "map 基于哈希表，unordered_map 基于红黑树" },
-      { "key": "B", "text": "map 基于红黑树、按键有序，查找 O(log n)；unordered_map 基于哈希表、无序，平均查找 O(1)" },
-      { "key": "C", "text": "两者都基于红黑树，只是接口命名不同" },
-      { "key": "D", "text": "unordered_map 支持按键的范围查询（lower_bound / upper_bound）" }
+      {
+        "key": "A",
+        "text": "map 基于哈希表，unordered_map 基于红黑树"
+      },
+      {
+        "key": "B",
+        "text": "map 基于红黑树、按键有序，查找 O(log n)；unordered_map 基于哈希表、无序，平均查找 O(1)"
+      },
+      {
+        "key": "C",
+        "text": "两者都基于红黑树，只是接口命名不同"
+      },
+      {
+        "key": "D",
+        "text": "unordered_map 支持按键的范围查询（lower_bound / upper_bound）"
+      }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "explanation": "map 通常以红黑树实现，元素按键有序，支持 lower_bound 等有序操作，增删查为 O(log n)；unordered_map 以哈希表实现，平均 O(1)、最坏 O(n)，不维护顺序也不提供范围查询。A 恰好说反；需要有序遍历或范围查询时选 map，只做键值查找时 unordered_map 通常更快。",
-    "tags": ["STL", "容器"],
+    "tags": [
+      "STL",
+      "容器"
+    ],
     "difficulty": "easy",
     "chapter": "mod-cpp-modern-c-2",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "cp-kp-0006"
+    ],
     "estimated_time": 3
   },
   {
@@ -271,14 +534,33 @@
     "type": "multiple",
     "stem": "下列哪些做法符合现代 C++（C++11 及以后）的最佳实践？（多选）",
     "options": [
-      { "key": "A", "text": "用 std::make_unique / std::make_shared 代替直接 new" },
-      { "key": "B", "text": "用 nullptr 代替 NULL 或 0 表示空指针" },
-      { "key": "C", "text": "在需要覆写虚函数时显式标注 override" },
-      { "key": "D", "text": "继续用 new/delete 手动配对管理所有动态内存，避免智能指针的开销" }
+      {
+        "key": "A",
+        "text": "用 std::make_unique / std::make_shared 代替直接 new"
+      },
+      {
+        "key": "B",
+        "text": "用 nullptr 代替 NULL 或 0 表示空指针"
+      },
+      {
+        "key": "C",
+        "text": "在需要覆写虚函数时显式标注 override"
+      },
+      {
+        "key": "D",
+        "text": "继续用 new/delete 手动配对管理所有动态内存，避免智能指针的开销"
+      }
     ],
-    "answer": ["A", "B", "C"],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
     "explanation": "A：make 函数异常安全且少写一次类型（make_shared 还能合并控制块分配）；B：nullptr 类型为 std::nullptr_t，避免 0 在重载决议中被当成整数；C：override 让编译器检查签名，防止“想覆写却变成新函数”的隐蔽错误。D 违背 RAII 原则，手动配对易泄漏且异常不安全，unique_ptr 几乎零开销。",
-    "tags": ["现代C++", "最佳实践"],
+    "tags": [
+      "现代C++",
+      "最佳实践"
+    ],
     "difficulty": "easy",
     "chapter": "mod-cpp-modern-c-3",
     "knowledge_points": [],
@@ -290,17 +572,38 @@
     "type": "multiple",
     "stem": "关于 std::mutex 与锁管理，下列说法正确的有？（多选）",
     "options": [
-      { "key": "A", "text": "std::lock_guard 在构造时加锁、析构时解锁，符合 RAII" },
-      { "key": "B", "text": "std::unique_lock 比 lock_guard 更灵活，支持延迟加锁、手动解锁，并可配合条件变量使用" },
-      { "key": "C", "text": "同一线程对同一个 std::mutex 重复 lock() 是安全的，会自动重入" },
-      { "key": "D", "text": "以固定的全局顺序获取多把锁（或使用 std::scoped_lock 一次性加锁）有助于避免死锁" }
+      {
+        "key": "A",
+        "text": "std::lock_guard 在构造时加锁、析构时解锁，符合 RAII"
+      },
+      {
+        "key": "B",
+        "text": "std::unique_lock 比 lock_guard 更灵活，支持延迟加锁、手动解锁，并可配合条件变量使用"
+      },
+      {
+        "key": "C",
+        "text": "同一线程对同一个 std::mutex 重复 lock() 是安全的，会自动重入"
+      },
+      {
+        "key": "D",
+        "text": "以固定的全局顺序获取多把锁（或使用 std::scoped_lock 一次性加锁）有助于避免死锁"
+      }
     ],
-    "answer": ["A", "B", "D"],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
     "explanation": "A、B 是两种 RAII 锁包装的准确描述；condition_variable::wait 要求传入 unique_lock。D 是经典的死锁预防策略，C++17 的 std::scoped_lock 内部用死锁避免算法同时锁多个互斥量。C 错误：std::mutex 不可重入，同一线程重复 lock 是未定义行为，需要重入语义应使用 std::recursive_mutex。",
-    "tags": ["多线程", "互斥锁"],
+    "tags": [
+      "多线程",
+      "互斥锁"
+    ],
     "difficulty": "medium",
-    "chapter": "mod-cpp-modern-c-1",
-    "knowledge_points": [],
+    "chapter": "mod-cpp-modern-c-3",
+    "knowledge_points": [
+      "cp-kp-0012"
+    ],
     "estimated_time": 4
   },
   {
@@ -309,17 +612,38 @@
     "type": "multiple",
     "stem": "下列哪些场景会调用类的移动构造函数（假设该类定义了可用的移动构造）？（多选）",
     "options": [
-      { "key": "A", "text": "T b = std::move(a);" },
-      { "key": "B", "text": "T b = a;（a 是左值，之后仍继续使用）" },
-      { "key": "C", "text": "vector<T> 扩容搬移元素时，若 T 的移动构造声明为 noexcept" },
-      { "key": "D", "text": "函数以值返回一个临时对象且拷贝省略未发生时" }
+      {
+        "key": "A",
+        "text": "T b = std::move(a);"
+      },
+      {
+        "key": "B",
+        "text": "T b = a;（a 是左值，之后仍继续使用）"
+      },
+      {
+        "key": "C",
+        "text": "vector<T> 扩容搬移元素时，若 T 的移动构造声明为 noexcept"
+      },
+      {
+        "key": "D",
+        "text": "函数以值返回一个临时对象且拷贝省略未发生时"
+      }
     ],
-    "answer": ["A", "C", "D"],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
     "explanation": "A：std::move 把 a 转为右值，匹配移动构造。C：vector 扩容时只有当移动构造是 noexcept（或类型不可拷贝）才用 std::move_if_noexcept 选择移动，否则为保证强异常安全退回拷贝——这是给移动构造标 noexcept 的重要理由。D：拷贝省略不发生时，从右值初始化走移动。B 是从左值初始化，调用拷贝构造。",
-    "tags": ["移动语义", "noexcept"],
+    "tags": [
+      "移动语义",
+      "noexcept"
+    ],
     "difficulty": "hard",
     "chapter": "mod-cpp-modern-c-2",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "cp-kp-0010"
+    ],
     "estimated_time": 4
   },
   {
@@ -328,14 +652,33 @@
     "type": "multiple",
     "stem": "关于 constexpr，下列说法正确的有？（多选）",
     "options": [
-      { "key": "A", "text": "constexpr 变量在编译期求值并初始化，可用作数组长度、模板实参等常量表达式场合" },
-      { "key": "B", "text": "constexpr 函数在实参为常量表达式时可以在编译期求值" },
-      { "key": "C", "text": "constexpr 函数传入运行期的值时会编译失败" },
-      { "key": "D", "text": "C++17 的 if constexpr 在编译期选择分支，可用于模板中裁剪不合法的代码路径" }
+      {
+        "key": "A",
+        "text": "constexpr 变量在编译期求值并初始化，可用作数组长度、模板实参等常量表达式场合"
+      },
+      {
+        "key": "B",
+        "text": "constexpr 函数在实参为常量表达式时可以在编译期求值"
+      },
+      {
+        "key": "C",
+        "text": "constexpr 函数传入运行期的值时会编译失败"
+      },
+      {
+        "key": "D",
+        "text": "C++17 的 if constexpr 在编译期选择分支，可用于模板中裁剪不合法的代码路径"
+      }
     ],
-    "answer": ["A", "B", "D"],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
     "explanation": "constexpr 变量必须由常量表达式初始化（A 对）；constexpr 函数具有双重性：常量上下文中编译期求值，普通调用时和普通函数一样在运行期执行，因此 C 错误。if constexpr 使被丢弃的分支不参与实例化，是模板元编程简化利器（D 对）。",
-    "tags": ["constexpr", "编译期计算"],
+    "tags": [
+      "constexpr",
+      "编译期计算"
+    ],
     "difficulty": "medium",
     "chapter": "mod-cpp-modern-c-3",
     "knowledge_points": [],
@@ -347,11 +690,16 @@
     "type": "judge",
     "stem": "判断：若一个类作为多态基类使用（通过基类指针删除派生类对象），其析构函数应声明为 virtual，否则 delete 基类指针指向的派生对象是未定义行为。",
     "options": [],
-    "answer": ["T"],
+    "answer": [
+      "T"
+    ],
     "explanation": "正确。基类析构函数非虚时，delete basePtr 只按静态类型调用基类析构，派生类部分不会被析构，标准将其定义为未定义行为，实际后果常是资源泄漏。因此多态基类应写 virtual ~Base() = default;。不打算被多态删除的类可以用 protected 非虚析构代替。",
-    "tags": ["面向对象", "虚析构"],
+    "tags": [
+      "面向对象",
+      "虚析构"
+    ],
     "difficulty": "medium",
-    "chapter": "mod-cpp-modern-c-1",
+    "chapter": "mod-cpp-modern-c-2",
     "knowledge_points": [],
     "estimated_time": 2
   },
@@ -361,11 +709,16 @@
     "type": "judge",
     "stem": "判断：auto 关键字在推导类型时会保留初始化表达式的顶层 const 和引用属性，例如 const int& r = x; auto a = r; 中 a 的类型是 const int&。",
     "options": [],
-    "answer": ["F"],
+    "answer": [
+      "F"
+    ],
     "explanation": "错误。auto 采用与模板实参推导相同的规则：按值推导会丢弃引用和顶层 const，因此 a 的类型是 int（r 的一份拷贝）。要保留引用和 const 需写 auto& a = r;（推导为 const int&）或使用 decltype(auto)。这是 auto 最常见的认知误区之一。",
-    "tags": ["auto", "类型推导"],
+    "tags": [
+      "auto",
+      "类型推导"
+    ],
     "difficulty": "medium",
-    "chapter": "mod-cpp-modern-c-2",
+    "chapter": "mod-cpp-modern-c-3",
     "knowledge_points": [],
     "estimated_time": 2
   },
@@ -375,12 +728,20 @@
     "type": "judge",
     "stem": "判断：std::shared_ptr 的引用计数操作是线程安全的（原子的），但多个线程同时读写它所管理的对象本身仍需要额外同步。",
     "options": [],
-    "answer": ["T"],
+    "answer": [
+      "T"
+    ],
     "explanation": "正确。shared_ptr 控制块中的引用计数增减是原子操作，多个线程各自持有副本拷贝、析构是安全的；但这只保护计数本身，被管理对象的数据访问不受任何保护，并发读写对象仍需 mutex 或 atomic。另外多线程同时修改同一个 shared_ptr 实例（而非各自的副本）同样需要同步。",
-    "tags": ["智能指针", "多线程"],
+    "tags": [
+      "智能指针",
+      "多线程"
+    ],
     "difficulty": "medium",
     "chapter": "mod-cpp-modern-c-3",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "cp-kp-0008",
+      "cp-kp-0012"
+    ],
     "estimated_time": 2
   },
   {
@@ -389,12 +750,19 @@
     "type": "judge",
     "stem": "判断：范围 for 循环 for (auto x : vec) 每次迭代都会拷贝元素；若只读且元素较大，应写成 for (const auto& x : vec) 以避免拷贝。",
     "options": [],
-    "answer": ["T"],
+    "answer": [
+      "T"
+    ],
     "explanation": "正确。for (auto x : vec) 中 x 是元素的副本，对大对象（如 std::string、结构体）每次迭代都有拷贝开销；const auto& 绑定引用零拷贝且表明只读意图。需要修改元素时用 auto&。对 int 等小型标量按值反而更好。",
-    "tags": ["STL", "范围for"],
+    "tags": [
+      "STL",
+      "范围for"
+    ],
     "difficulty": "easy",
     "chapter": "mod-cpp-modern-c-1",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "cp-kp-0006"
+    ],
     "estimated_time": 2
   },
   {
@@ -403,12 +771,19 @@
     "type": "short",
     "stem": "C++11 引入了一种引用，专门绑定到将亡值/临时对象，用 && 声明（如 T&&），它是移动语义和完美转发的基础。这种引用叫什么？",
     "options": [],
-    "answer": ["右值引用|rvalue reference|右值引用（rvalue reference）"],
+    "answer": [
+      "右值引用|rvalue reference|右值引用（rvalue reference）"
+    ],
     "explanation": "右值引用（T&&）可以绑定临时对象和 std::move 产生的将亡值，使函数能区分“可窃取资源的对象”与普通左值，从而实现移动构造/移动赋值。注意在模板参数推导语境中的 T&& 是转发引用（万能引用），配合 std::forward 实现完美转发，与具体类型的右值引用要区分开。",
-    "tags": ["右值引用", "移动语义"],
+    "tags": [
+      "右值引用",
+      "移动语义"
+    ],
     "difficulty": "easy",
     "chapter": "mod-cpp-modern-c-2",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "cp-kp-0010"
+    ],
     "estimated_time": 3
   },
   {
@@ -417,12 +792,19 @@
     "type": "short",
     "stem": "编译期根据实参类型从多个函数模板/重载中选择最合适版本时，替换失败不视为错误而只是把该候选从重载集中剔除。这一 C++ 模板机制的英文缩写是什么？",
     "options": [],
-    "answer": ["SFINAE|Substitution Failure Is Not An Error|替换失败不是错误"],
+    "answer": [
+      "SFINAE|Substitution Failure Is Not An Error|替换失败不是错误"
+    ],
     "explanation": "SFINAE（Substitution Failure Is Not An Error）：模板实参代入声明时若产生非法类型或表达式，该候选被静默移出重载集而不报错。它是 std::enable_if、检测惯用法（detection idiom）等技术的基础。C++20 起更推荐用 concepts/requires 约束来表达同类意图，可读性和报错信息都更好。",
-    "tags": ["模板", "SFINAE"],
+    "tags": [
+      "模板",
+      "SFINAE"
+    ],
     "difficulty": "hard",
     "chapter": "mod-cpp-modern-c-3",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "cp-kp-0005"
+    ],
     "estimated_time": 3
   }
 ]

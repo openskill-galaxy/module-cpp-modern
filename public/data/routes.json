@@ -7,43 +7,43 @@
     "steps": [
       {
         "order": 1,
-        "title": "C++现代程序设计 环境依赖搭建与运行机制",
-        "description": "学习课时: 了解平台运行依赖、环境参数配置以及本地运行引导流程。",
+        "title": "RAII 与循环引用",
+        "description": "研习主题包括RAII、资源管理、智能指针、循环引用。",
         "courseId": "mod-cpp-modern-c-1",
         "lessonId": "mod-cpp-modern-l-1"
       },
       {
         "order": 2,
-        "title": "C++现代程序设计 配置文件覆盖与属性解析",
-        "description": "学习课时: 学习多环境配置管理，利用环境变量覆盖规则进行定制开发。",
+        "title": "移动语义与返回值优化",
+        "description": "研习主题包括移动语义、右值引用、RVO。",
         "courseId": "mod-cpp-modern-c-1",
         "lessonId": "mod-cpp-modern-l-2"
       },
       {
         "order": 3,
-        "title": "C++现代程序设计 API 接口规范与数据通信",
-        "description": "学习课时: 掌握高性能交互接口设计，实现模块间高效、轻量的数据传输。",
+        "title": "容器扩容与迭代器",
+        "description": "研习主题包括STL、迭代器失效、vector。",
         "courseId": "mod-cpp-modern-c-2",
         "lessonId": "mod-cpp-modern-l-3"
       },
       {
         "order": 4,
-        "title": "C++现代程序设计 核心控制器与数据校验机制",
-        "description": "学习课时: 掌握核心控制器的异常处理、拦截器配置与入参格式合法性检查。",
+        "title": "多态与虚析构",
+        "description": "研习主题包括面向对象、多态、虚析构。",
         "courseId": "mod-cpp-modern-c-2",
         "lessonId": "mod-cpp-modern-l-4"
       },
       {
         "order": 5,
-        "title": "C++现代程序设计 缓存优化与垃圾回收调优",
-        "description": "学习课时: 定位运行时的内存与缓存瓶颈，学习垃圾回收算法调优实践。",
+        "title": "模板与类型推导",
+        "description": "研习主题包括模板、类型推导、auto。",
         "courseId": "mod-cpp-modern-c-3",
         "lessonId": "mod-cpp-modern-l-5"
       },
       {
         "order": 6,
-        "title": "C++现代程序设计 可观测性日志与分布式链路监控",
-        "description": "学习课时: 配置全局日志收集管道，分析高负载服务下的运行指标波动。",
+        "title": "原子操作与互斥锁",
+        "description": "研习主题包括多线程、原子操作、互斥锁。",
         "courseId": "mod-cpp-modern-c-3",
         "lessonId": "mod-cpp-modern-l-6"
       }
@@ -57,22 +57,22 @@
     "steps": [
       {
         "order": 1,
-        "title": "C++现代程序设计 环境依赖搭建与运行机制",
-        "description": "学习课时: 了解平台运行依赖、环境参数配置以及本地运行引导流程。",
+        "title": "RAII 与循环引用",
+        "description": "研习主题包括RAII、资源管理、智能指针、循环引用。",
         "courseId": "mod-cpp-modern-c-1",
         "lessonId": "mod-cpp-modern-l-1"
       },
       {
         "order": 3,
-        "title": "C++现代程序设计 API 接口规范与数据通信",
-        "description": "学习课时: 掌握高性能交互接口设计，实现模块间高效、轻量的数据传输。",
+        "title": "容器扩容与迭代器",
+        "description": "研习主题包括STL、迭代器失效、vector。",
         "courseId": "mod-cpp-modern-c-2",
         "lessonId": "mod-cpp-modern-l-3"
       },
       {
         "order": 5,
-        "title": "C++现代程序设计 缓存优化与垃圾回收调优",
-        "description": "学习课时: 定位运行时的内存与缓存瓶颈，学习垃圾回收算法调优实践。",
+        "title": "模板与类型推导",
+        "description": "研习主题包括模板、类型推导、auto。",
         "courseId": "mod-cpp-modern-c-3",
         "lessonId": "mod-cpp-modern-l-5"
       }

@@ -3,66 +3,103 @@
     "id": "mod-cpp-modern-l-1",
     "courseId": "mod-cpp-modern-c-1",
     "order": 1,
-    "title": "C++现代程序设计 环境依赖搭建与运行机制",
+    "title": "RAII 与循环引用",
     "slug": "lesson-1-1",
-    "summary": "了解平台运行依赖、环境参数配置以及本地运行引导流程。",
-    "contentMarkdown": "# C++现代程序设计 环境依赖搭建与运行机制\n          \n## 1. 概述与背景\n在进行 `C++现代程序设计` 的开发实践中，`C++现代程序设计 环境依赖搭建与运行机制` 扮演着非常关键的底层支柱角色。本章节将重点解构其核心运行逻辑。\n\n> [!NOTE]\n> 实践本章前，请确保您的本地运行时版本满足模块要求的最新 LTS 标准。\n\n## 2. 核心原理与拓扑图\n其运作逻辑可以用以下三个层级来描述：\n1. **输入解析层**：捕获客户端请求参数，进行类型预校验。\n2. **处理调度层**：基于核心哈希分配算法定位工作节点，防范并发冲突。\n3. **输出回调层**：完成结果状态原子提交，清空缓存生命周期。\n\n## 3. 代码演练与实战演示\n以下是用于处理该模块逻辑的核心配置或执行程序：\n\n```javascript\n// C++现代程序设计 生产实践示例\nconsole.log(\"Initializing C++现代程序设计 engine...\");\nconst stats = runDiagnosis();\nconsole.log(`Diagnosis completed: ${JSON.stringify(stats)}\\n`);\n```\n\n## 4. 最佳实践避坑指南\n- 务必避免在高并发主循环中进行同步 IO 操作，容易导致 CPU 级死锁。\n- 始终为临时运行缓存设置合理的最大生命周期过期限制（TTL），防止内存泄露。\n",
-    "knowledgePoints": [],
-    "estimatedMinutes": 20
+    "summary": "研习主题包括RAII、资源管理、智能指针、循环引用。",
+    "contentMarkdown": "## 例题1 · 资源管理\n\nRAII（Resource Acquisition Is Initialization）的核心思想是？\n\n- A. 在构造函数中获取资源，在析构函数中释放资源，借助对象生命周期自动管理\n- B. 所有资源必须在 main 函数开始处统一申请\n- C. 用 goto 语句集中跳转到函数末尾的清理代码\n- D. 依赖垃圾回收器在空闲时释放资源\n\n**参考答案**　A\n\nRAII 把资源（内存、文件句柄、锁等）绑定到对象生命周期：构造即获取、析构即释放。无论函数正常返回还是抛出异常，栈对象析构都会执行，因此资源不会泄漏。std::unique_ptr、std::lock_guard、std::fstream 都是 RAII 的典型应用。C 是 C 语言的清理惯用法，D 是托管语言的方式。\n\n## 例题2 · 循环引用\n\n两个 shared_ptr 管理的对象通过成员 shared_ptr 互相指向对方，导致引用计数永不归零而内存泄漏。标准库提供的解决方案是？\n\n- A. 把其中一方改为 std::weak_ptr，打破循环引用\n- B. 手动调用双方的 reset() 即可，语言层面无需其他机制\n- C. 改用 auto_ptr，它没有引用计数所以不会泄漏\n- D. 调用 std::gc_collect() 触发垃圾回收\n\n**参考答案**　A\n\nweak_ptr 观察对象但不增加强引用计数，把循环中的一条边改为 weak_ptr 后计数可以正常归零。使用时通过 lock() 提升为 shared_ptr 并检查是否仍存活。手动 reset 依赖调用时机、容易遗漏，不是通用方案；auto_ptr 早已废弃并在 C++17 移除；C++ 没有内建垃圾回收器。",
+    "knowledgePoints": [
+      "cp-kp-0007",
+      "cp-kp-0008"
+    ],
+    "estimatedMinutes": 12,
+    "practiceQuestionIds": [
+      "mod-cpp-modern-q-10",
+      "mod-cpp-modern-q-5"
+    ]
   },
   {
     "id": "mod-cpp-modern-l-2",
     "courseId": "mod-cpp-modern-c-1",
     "order": 2,
-    "title": "C++现代程序设计 配置文件覆盖与属性解析",
+    "title": "移动语义与返回值优化",
     "slug": "lesson-1-2",
-    "summary": "学习多环境配置管理，利用环境变量覆盖规则进行定制开发。",
-    "contentMarkdown": "# C++现代程序设计 配置文件覆盖与属性解析\n          \n## 1. 概述与背景\n在进行 `C++现代程序设计` 的开发实践中，`C++现代程序设计 配置文件覆盖与属性解析` 扮演着非常关键的底层支柱角色。本章节将重点解构其核心运行逻辑。\n\n> [!NOTE]\n> 实践本章前，请确保您的本地运行时版本满足模块要求的最新 LTS 标准。\n\n## 2. 核心原理与拓扑图\n其运作逻辑可以用以下三个层级来描述：\n1. **输入解析层**：捕获客户端请求参数，进行类型预校验。\n2. **处理调度层**：基于核心哈希分配算法定位工作节点，防范并发冲突。\n3. **输出回调层**：完成结果状态原子提交，清空缓存生命周期。\n\n## 3. 代码演练与实战演示\n以下是用于处理该模块逻辑的核心配置或执行程序：\n\n```javascript\n// C++现代程序设计 生产实践示例\nconsole.log(\"Initializing C++现代程序设计 engine...\");\nconst stats = runDiagnosis();\nconsole.log(`Diagnosis completed: ${JSON.stringify(stats)}\\n`);\n```\n\n## 4. 最佳实践避坑指南\n- 务必避免在高并发主循环中进行同步 IO 操作，容易导致 CPU 级死锁。\n- 始终为临时运行缓存设置合理的最大生命周期过期限制（TTL），防止内存泄露。\n",
-    "knowledgePoints": [],
-    "estimatedMinutes": 20
+    "summary": "研习主题包括移动语义、右值引用、RVO。",
+    "contentMarkdown": "## 例题1 · 右值引用\n\n关于 C++11 的移动语义，下列说法正确的是？\n\n- A. std::move 本身会执行资源搬移操作\n- B. std::move 只是把实参强制转换为右值引用，真正的搬移由移动构造/移动赋值完成\n- C. 对象被 std::move 后立即被销毁，不能再对其赋新值\n- D. 移动构造函数必须比拷贝构造函数慢，因为多了一次类型转换\n\n**参考答案**　B\n\nstd::move 等价于 static_cast<T&&>，只做值类别转换、不做任何搬移；是否发生移动取决于随后是否调用了移动构造/移动赋值。被移动对象处于有效但未指定状态，仍可赋新值或销毁，C 错。移动通常只是窃取指针，远快于深拷贝，D 错。\n\n## 例题2 · RVO\n\n以下代码：\nstd::string func() {\n    std::string s = \"hello\";\n    return s;\n}\nstd::string r = func();\n在 C++17 编译器下，关于返回过程的说法最准确的是？\n\n- A. s 一定被深拷贝到 r，产生一次完整的字符串复制\n- B. 编译器通常执行 NRVO 直接在 r 的位置构造 s；即使优化不发生，返回具名局部变量也会优先按移动处理\n- C. 必须写 return std::move(s); 才能避免拷贝，否则一定拷贝\n- D. 返回局部对象是悬垂引用，属于未定义行为\n\n**参考答案**　B\n\n具名返回值优化（NRVO）允许直接在调用方的存储上构造 s，完全消除拷贝/移动；即使 NRVO 未发生，标准规定返回具名局部变量时重载决议先按右值尝试，因此走移动构造。写 return std::move(s) 反而会抑制 NRVO，是反模式。按值返回的是新对象而非引用，不存在悬垂问题。",
+    "knowledgePoints": [
+      "cp-kp-0010"
+    ],
+    "estimatedMinutes": 14,
+    "practiceQuestionIds": [
+      "mod-cpp-modern-q-3",
+      "mod-cpp-modern-q-13"
+    ]
   },
   {
     "id": "mod-cpp-modern-l-3",
     "courseId": "mod-cpp-modern-c-2",
     "order": 1,
-    "title": "C++现代程序设计 API 接口规范与数据通信",
+    "title": "容器扩容与迭代器",
     "slug": "lesson-2-1",
-    "summary": "掌握高性能交互接口设计，实现模块间高效、轻量的数据传输。",
-    "contentMarkdown": "# C++现代程序设计 API 接口规范与数据通信\n          \n## 1. 概述与背景\n在进行 `C++现代程序设计` 的开发实践中，`C++现代程序设计 API 接口规范与数据通信` 扮演着非常关键的底层支柱角色。本章节将重点解构其核心运行逻辑。\n\n> [!NOTE]\n> 实践本章前，请确保您的本地运行时版本满足模块要求的最新 LTS 标准。\n\n## 2. 核心原理与拓扑图\n其运作逻辑可以用以下三个层级来描述：\n1. **输入解析层**：捕获客户端请求参数，进行类型预校验。\n2. **处理调度层**：基于核心哈希分配算法定位工作节点，防范并发冲突。\n3. **输出回调层**：完成结果状态原子提交，清空缓存生命周期。\n\n## 3. 代码演练与实战演示\n以下是用于处理该模块逻辑的核心配置或执行程序：\n\n```javascript\n// C++现代程序设计 生产实践示例\nconsole.log(\"Initializing C++现代程序设计 engine...\");\nconst stats = runDiagnosis();\nconsole.log(`Diagnosis completed: ${JSON.stringify(stats)}\\n`);\n```\n\n## 4. 最佳实践避坑指南\n- 务必避免在高并发主循环中进行同步 IO 操作，容易导致 CPU 级死锁。\n- 始终为临时运行缓存设置合理的最大生命周期过期限制（TTL），防止内存泄露。\n",
-    "knowledgePoints": [],
-    "estimatedMinutes": 20
+    "summary": "研习主题包括STL、迭代器失效、vector。",
+    "contentMarkdown": "## 例题1 · 迭代器失效\n\n以下代码输出什么？\nstd::vector<int> v{1, 2, 3};\nauto it = v.begin();\nv.push_back(4);\nstd::cout << *it;\n\n- A. 一定输出 1\n- B. 一定输出 4\n- C. 行为未定义：push_back 可能触发扩容使迭代器失效\n- D. 编译错误：push_back 后不允许再使用旧迭代器，编译器会拒绝\n\n**参考答案**　C\n\nvector 容量不足时 push_back 会重新分配内存并搬移元素，此前获取的所有迭代器、指针、引用全部失效，解引用失效迭代器是未定义行为。即使这次恰好没扩容输出了 1，也不能依赖。编译器不会静态检查迭代器失效，D 错误。\n\n## 例题2 · vector\n\nstd::vector 的 push_back 在容量不足时会扩容。关于其时间复杂度，正确的说法是？\n\n- A. 每次 push_back 都是严格 O(1)，永远不会搬移元素\n- B. 扩容按倍数增长，单次可能 O(n)，但均摊复杂度为 O(1)\n- C. 每次 push_back 都是 O(n)，因为每次都要重新分配\n- D. 复杂度取决于元素值的大小，与容量策略无关\n\n**参考答案**　B\n\nvector 采用倍增（或 1.5 倍等）扩容策略：触发扩容的那次 push_back 需要分配新内存并搬移全部元素，代价 O(n)，但摊到之后的多次插入上，均摊复杂度是 O(1)。若能预估规模，先 reserve() 可避免反复扩容。",
+    "knowledgePoints": [
+      "cp-kp-0006"
+    ],
+    "estimatedMinutes": 12,
+    "practiceQuestionIds": [
+      "mod-cpp-modern-q-2",
+      "mod-cpp-modern-q-7"
+    ]
   },
   {
     "id": "mod-cpp-modern-l-4",
     "courseId": "mod-cpp-modern-c-2",
     "order": 2,
-    "title": "C++现代程序设计 核心控制器与数据校验机制",
+    "title": "多态与虚析构",
     "slug": "lesson-2-2",
-    "summary": "掌握核心控制器的异常处理、拦截器配置与入参格式合法性检查。",
-    "contentMarkdown": "# C++现代程序设计 核心控制器与数据校验机制\n          \n## 1. 概述与背景\n在进行 `C++现代程序设计` 的开发实践中，`C++现代程序设计 核心控制器与数据校验机制` 扮演着非常关键的底层支柱角色。本章节将重点解构其核心运行逻辑。\n\n> [!NOTE]\n> 实践本章前，请确保您的本地运行时版本满足模块要求的最新 LTS 标准。\n\n## 2. 核心原理与拓扑图\n其运作逻辑可以用以下三个层级来描述：\n1. **输入解析层**：捕获客户端请求参数，进行类型预校验。\n2. **处理调度层**：基于核心哈希分配算法定位工作节点，防范并发冲突。\n3. **输出回调层**：完成结果状态原子提交，清空缓存生命周期。\n\n## 3. 代码演练与实战演示\n以下是用于处理该模块逻辑的核心配置或执行程序：\n\n```javascript\n// C++现代程序设计 生产实践示例\nconsole.log(\"Initializing C++现代程序设计 engine...\");\nconst stats = runDiagnosis();\nconsole.log(`Diagnosis completed: ${JSON.stringify(stats)}\\n`);\n```\n\n## 4. 最佳实践避坑指南\n- 务必避免在高并发主循环中进行同步 IO 操作，容易导致 CPU 级死锁。\n- 始终为临时运行缓存设置合理的最大生命周期过期限制（TTL），防止内存泄露。\n",
-    "knowledgePoints": [],
-    "estimatedMinutes": 20
+    "summary": "研习主题包括面向对象、多态、虚析构。",
+    "contentMarkdown": "## 例题1 · 多态\n\n关于虚函数与多态，下列说法正确的是？\n\n- A. 通过基类指针调用虚函数时，运行期根据对象实际类型选择函数实现\n- B. 构造函数可以声明为 virtual 以实现多态构造\n- C. 虚函数的调用一定在编译期完成绑定\n- D. 把基类析构函数声明为非虚不会带来任何风险\n\n**参考答案**　A\n\n虚函数通过虚表在运行期动态绑定，实现基于对象动态类型的多态调用。构造函数不能是虚函数（构造时对象类型尚未完全确定，也没有可用的虚表指针）；虚调用是运行期绑定而非编译期；基类析构函数非虚时，通过基类指针 delete 派生类对象是未定义行为，通常导致派生部分资源泄漏。\n\n## 例题2 · 虚析构\n\n判断：若一个类作为多态基类使用（通过基类指针删除派生类对象），其析构函数应声明为 virtual，否则 delete 基类指针指向的派生对象是未定义行为。\n\n**参考答案**　正确\n\n正确。基类析构函数非虚时，delete basePtr 只按静态类型调用基类析构，派生类部分不会被析构，标准将其定义为未定义行为，实际后果常是资源泄漏。因此多态基类应写 virtual ~Base() = default;。不打算被多态删除的类可以用 protected 非虚析构代替。",
+    "knowledgePoints": [
+      "cp-kp-0004"
+    ],
+    "estimatedMinutes": 10,
+    "practiceQuestionIds": [
+      "mod-cpp-modern-q-6",
+      "mod-cpp-modern-q-19"
+    ]
   },
   {
     "id": "mod-cpp-modern-l-5",
     "courseId": "mod-cpp-modern-c-3",
     "order": 1,
-    "title": "C++现代程序设计 缓存优化与垃圾回收调优",
+    "title": "模板与类型推导",
     "slug": "lesson-3-1",
-    "summary": "定位运行时的内存与缓存瓶颈，学习垃圾回收算法调优实践。",
-    "contentMarkdown": "# C++现代程序设计 缓存优化与垃圾回收调优\n          \n## 1. 概述与背景\n在进行 `C++现代程序设计` 的开发实践中，`C++现代程序设计 缓存优化与垃圾回收调优` 扮演着非常关键的底层支柱角色。本章节将重点解构其核心运行逻辑。\n\n> [!NOTE]\n> 实践本章前，请确保您的本地运行时版本满足模块要求的最新 LTS 标准。\n\n## 2. 核心原理与拓扑图\n其运作逻辑可以用以下三个层级来描述：\n1. **输入解析层**：捕获客户端请求参数，进行类型预校验。\n2. **处理调度层**：基于核心哈希分配算法定位工作节点，防范并发冲突。\n3. **输出回调层**：完成结果状态原子提交，清空缓存生命周期。\n\n## 3. 代码演练与实战演示\n以下是用于处理该模块逻辑的核心配置或执行程序：\n\n```javascript\n// C++现代程序设计 生产实践示例\nconsole.log(\"Initializing C++现代程序设计 engine...\");\nconst stats = runDiagnosis();\nconsole.log(`Diagnosis completed: ${JSON.stringify(stats)}\\n`);\n```\n\n## 4. 最佳实践避坑指南\n- 务必避免在高并发主循环中进行同步 IO 操作，容易导致 CPU 级死锁。\n- 始终为临时运行缓存设置合理的最大生命周期过期限制（TTL），防止内存泄露。\n",
-    "knowledgePoints": [],
-    "estimatedMinutes": 20
+    "summary": "研习主题包括模板、类型推导、auto。",
+    "contentMarkdown": "## 例题1 · 类型推导\n\n关于函数模板：\ntemplate <typename T>\nT maxOf(T a, T b) { return a > b ? a : b; }\n调用 maxOf(3, 4.5) 的结果是？\n\n- A. 正常编译，T 被推导为 double\n- B. 正常编译，T 被推导为 int，4.5 被截断\n- C. 编译失败：两个实参推导出的 T 类型冲突（int 与 double）\n- D. 运行期抛出类型不匹配异常\n\n**参考答案**　C\n\n模板实参推导要求同一模板参数 T 从各实参推导出的类型一致：3 推出 int，4.5 推出 double，两者冲突导致推导失败、编译报错。解决方式包括显式指定 maxOf<double>(3, 4.5)、把参数写成两个模板参数，或用 C++14 的 auto 返回值配合 std::common_type。模板错误发生在编译期而非运行期。\n\n## 例题2 · 类型推导\n\n判断：auto 关键字在推导类型时会保留初始化表达式的顶层 const 和引用属性，例如 const int& r = x; auto a = r; 中 a 的类型是 const int&。\n\n**参考答案**　错误\n\n错误。auto 采用与模板实参推导相同的规则：按值推导会丢弃引用和顶层 const，因此 a 的类型是 int（r 的一份拷贝）。要保留引用和 const 需写 auto& a = r;（推导为 const int&）或使用 decltype(auto)。这是 auto 最常见的认知误区之一。",
+    "knowledgePoints": [
+      "cp-kp-0005"
+    ],
+    "estimatedMinutes": 10,
+    "practiceQuestionIds": [
+      "mod-cpp-modern-q-9",
+      "mod-cpp-modern-q-20"
+    ]
   },
   {
     "id": "mod-cpp-modern-l-6",
     "courseId": "mod-cpp-modern-c-3",
     "order": 2,
-    "title": "C++现代程序设计 可观测性日志与分布式链路监控",
+    "title": "原子操作与互斥锁",
     "slug": "lesson-3-2",
-    "summary": "配置全局日志收集管道，分析高负载服务下的运行指标波动。",
-    "contentMarkdown": "# C++现代程序设计 可观测性日志与分布式链路监控\n          \n## 1. 概述与背景\n在进行 `C++现代程序设计` 的开发实践中，`C++现代程序设计 可观测性日志与分布式链路监控` 扮演着非常关键的底层支柱角色。本章节将重点解构其核心运行逻辑。\n\n> [!NOTE]\n> 实践本章前，请确保您的本地运行时版本满足模块要求的最新 LTS 标准。\n\n## 2. 核心原理与拓扑图\n其运作逻辑可以用以下三个层级来描述：\n1. **输入解析层**：捕获客户端请求参数，进行类型预校验。\n2. **处理调度层**：基于核心哈希分配算法定位工作节点，防范并发冲突。\n3. **输出回调层**：完成结果状态原子提交，清空缓存生命周期。\n\n## 3. 代码演练与实战演示\n以下是用于处理该模块逻辑的核心配置或执行程序：\n\n```javascript\n// C++现代程序设计 生产实践示例\nconsole.log(\"Initializing C++现代程序设计 engine...\");\nconst stats = runDiagnosis();\nconsole.log(`Diagnosis completed: ${JSON.stringify(stats)}\\n`);\n```\n\n## 4. 最佳实践避坑指南\n- 务必避免在高并发主循环中进行同步 IO 操作，容易导致 CPU 级死锁。\n- 始终为临时运行缓存设置合理的最大生命周期过期限制（TTL），防止内存泄露。\n",
-    "knowledgePoints": [],
-    "estimatedMinutes": 20
+    "summary": "研习主题包括多线程、原子操作、互斥锁。",
+    "contentMarkdown": "## 例题1 · 原子操作\n\n多个线程并发执行 counter++（counter 为普通 int 全局变量，无任何同步）。下列说法正确的是？\n\n- A. int 的自增是硬件原子操作，结果一定正确\n- B. 这是数据竞争，属于未定义行为；应改用 std::atomic<int> 或互斥锁\n- C. 只要线程数不超过 CPU 核心数就不会出错\n- D. 加上 volatile 关键字即可保证线程安全\n\n**参考答案**　B\n\ncounter++ 实际是读-改-写三步，多线程交错会丢失更新；按 C++ 内存模型，对同一非原子对象的并发写构成数据竞争，是未定义行为。正确做法是 std::atomic<int> 或用 std::mutex 保护。volatile 只禁止编译器优化掉访存，不提供原子性和同步语义，是常见误区。\n\n## 例题2 · 互斥锁\n\n关于 std::mutex 与锁管理，下列说法正确的有？（多选）\n\n- A. std::lock_guard 在构造时加锁、析构时解锁，符合 RAII\n- B. std::unique_lock 比 lock_guard 更灵活，支持延迟加锁、手动解锁，并可配合条件变量使用\n- C. 同一线程对同一个 std::mutex 重复 lock() 是安全的，会自动重入\n- D. 以固定的全局顺序获取多把锁（或使用 std::scoped_lock 一次性加锁）有助于避免死锁\n\n**参考答案**　A、B、D\n\nA、B 是两种 RAII 锁包装的准确描述；condition_variable::wait 要求传入 unique_lock。D 是经典的死锁预防策略，C++17 的 std::scoped_lock 内部用死锁避免算法同时锁多个互斥量。C 错误：std::mutex 不可重入，同一线程重复 lock 是未定义行为，需要重入语义应使用 std::recursive_mutex。",
+    "knowledgePoints": [
+      "cp-kp-0012"
+    ],
+    "estimatedMinutes": 14,
+    "practiceQuestionIds": [
+      "mod-cpp-modern-q-8",
+      "mod-cpp-modern-q-16"
+    ]
   }
 ]

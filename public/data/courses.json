@@ -1,71 +1,66 @@
 [
   {
     "id": "mod-cpp-modern-c-1",
-    "title": "C++现代程序设计 架构原理与初始化",
+    "title": "RAII 与循环引用 / 移动语义与返回值优化",
     "slug": "course-1",
-    "summary": "深度探索 C++现代程序设计 的设计理念、运行架构以及初始化配置引导。",
+    "summary": "例题研习覆盖RAII、资源管理、智能指针、循环引用、移动语义、右值引用、RVO。",
     "order": 1,
     "difficulty": "easy",
-    "estimatedHours": 60,
+    "estimatedHours": 0.4,
     "lessons": [
       "mod-cpp-modern-l-1",
       "mod-cpp-modern-l-2"
     ],
     "tags": [
-      "C++",
-      "现代C++",
-      "STL",
-      "面向对象",
-      "模板",
+      "RAII",
+      "资源管理",
       "智能指针",
-      "多线程",
-      "CMake"
+      "循环引用",
+      "移动语义",
+      "右值引用",
+      "RVO"
     ]
   },
   {
     "id": "mod-cpp-modern-c-2",
-    "title": "C++现代程序设计 核心机制与开发实战",
+    "title": "容器扩容与迭代器 / 多态与虚析构",
     "slug": "course-2",
-    "summary": "掌握 C++现代程序设计 的核心组件、API 接口调用以及本地开发调试。",
+    "summary": "例题研习覆盖STL、迭代器失效、vector、面向对象、多态、虚析构。",
     "order": 2,
     "difficulty": "easy",
-    "estimatedHours": 60,
+    "estimatedHours": 0.4,
     "lessons": [
       "mod-cpp-modern-l-3",
       "mod-cpp-modern-l-4"
     ],
     "tags": [
-      "C++",
-      "现代C++",
       "STL",
+      "迭代器失效",
+      "vector",
       "面向对象",
-      "模板",
-      "智能指针",
-      "多线程",
-      "CMake"
+      "多态",
+      "虚析构"
     ]
   },
   {
     "id": "mod-cpp-modern-c-3",
-    "title": "C++现代程序设计 高级优化与生产部署",
+    "title": "模板与类型推导 / 原子操作与互斥锁",
     "slug": "course-3",
-    "summary": "学习如何进行系统性能监控调优、高可用集群部署与数据存储。",
+    "summary": "例题研习覆盖模板、类型推导、auto、多线程、原子操作、互斥锁。",
     "order": 3,
     "difficulty": "easy",
-    "estimatedHours": 60,
+    "estimatedHours": 0.4,
     "lessons": [
       "mod-cpp-modern-l-5",
       "mod-cpp-modern-l-6"
     ],
     "tags": [
-      "C++",
-      "现代C++",
-      "STL",
-      "面向对象",
       "模板",
-      "智能指针",
+      "类型推导",
+      "auto",
       "多线程",
-      "CMake"
+      "原子操作",
+      "互斥锁"
     ]
   }
 ]

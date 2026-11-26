@@ -1,6 +1,7 @@
 {
-  "short_name": "OpenSkill Module",
-  "name": "OpenSkill Galaxy — 学习自测模块",
+  "short_name": "C++现代程序设计",
+  "name": "OpenSkill Galaxy — C++现代程序设计",
+  "description": "面向C语言进阶系统编程和算法工程学习者的现代C++面向对象模板STL智能指针RAII移动语义多线程CMake与项目实战训练。",
   "icons": [
     {
       "src": "favicon.svg",
@@ -8,9 +9,10 @@
       "sizes": "any"
     }
   ],
-  "start_url": ".",
-  "background_color": "#fbfbfd",
-  "theme_color": "#4f46e5",
+  "start_url": "/module-cpp-modern/",
+  "scope": "/module-cpp-modern/",
+  "background_color": "#f4f5fa",
+  "theme_color": "#3039c9",
   "display": "standalone",
   "orientation": "portrait"
 }
